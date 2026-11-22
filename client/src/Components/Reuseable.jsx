@@ -1,8 +1,9 @@
 // components/CarDetailLayout.jsx
-import React, { useState,useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { FaCar, FaUsers, FaDoorOpen, FaCogs, FaSnowflake, FaSuitcase, FaCheckCircle, FaClock, FaShieldAlt, FaHeadset, FaChartLine } from 'react-icons/fa';
 import Footer from './Footer';
 import { FaFacebookF, FaInstagram, FaWhatsapp, FaArrowUp } from 'react-icons/fa';
+import { fleetNav } from '../data/fleet';
 const CarDetailLayout = ({ carData }) => {
   const [formData, setFormData] = useState({
     name: '',
@@ -39,25 +40,33 @@ const CarDetailLayout = ({ carData }) => {
     console.log('Enquiry submitted:', formData);
     alert('Enquiry submitted successfully! We will contact you soon.');
   };
+  // Photo gallery lightbox
+  const gallery = carData.gallery || [];
+  const [lightbox, setLightbox] = useState(null);
+  useEffect(() => {
+    if (lightbox === null) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setLightbox(null);
+      if (e.key === 'ArrowRight') setLightbox((i) => (i + 1) % gallery.length);
+      if (e.key === 'ArrowLeft') setLightbox((i) => (i - 1 + gallery.length) % gallery.length);
+    };
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [lightbox, gallery.length]);
+
+  const toggleMobileMenu = (menuKey) => {
+    setMobileOpenMenus(prev => ({ ...prev, [menuKey]: !prev[menuKey] }));
+  };
+
 // CORRECTED NAVIGATION STRUCTURE
   const navStructure = {
     "HOME": { type: "link", href: "/" },
     "ABOUT": { type: "link", href: "/about" },
-    "OUR FLEETS": {
-      type: "dropdown",
-      items: {
-      "SEDAN": {
-  items: [
-    { name: "Toyota Etios", link: "/car/toyota-etios" },
-    { name: "Honda Amaze", link: "/fleet/honda-amaze" },
-    { name: "Honda WRV", link: "/fleet/honda-wrv" }
-  ]
-},
-        "REGULAR SUV": { items: [ {"name": "Ford Endeavour", "link": "/car/ford-endeavour"}, {"name": "Toyota Innova Hycross", "link": "/fleet/toyota-innova-hycross"}, {"name": "Toyota Innova Crysta", "link": "/fleet/toyota-innova-crysta"}, {"name": "Toyota Innova", "link": "/fleet/toyota-innova"} ] },
-        "COACHES": { items: [ {"name": "Toyota Hiace", "link": "/car/toyota-hiace"}, {"name": "SML 12STD", "link": "/fleet/sml-12std"}, {"name": "Tempo Traveller 12STD", "link": "/fleet/tempo-traveller-12std"}, {"name": "Tempo Traveller 16STD", "link": "/fleet/tempo-traveller-16std"}, {"name": "SML 20STD", "link": "/fleet/sml-20std"}, {"name": "Coach 40STD", "link": "/fleet/coach-40std"} ] },
-        "LUXURY CARS": { items: [ {"name": "Mercedes Benz E Class", "link": "/car/mercedes-e-class"}, {"name": "Mercedes Benz S Class", "link": "/fleet/mercedes-benz-s-class"} ] }
-      }
-    },
+    "OUR FLEETS": { type: "dropdown", items: fleetNav },
     "CONTACT": {
       type: "dropdown",
       items: {
@@ -135,7 +144,7 @@ const CarDetailLayout = ({ carData }) => {
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                             </svg>
                           </button>
-                          <div className={`absolute left-0 mt-1 w-64 rounded-xl shadow-xl overflow-hidden transition-all duration-200 origin-top ${activeDropdown === label ? 'opacity-100 scale-100 visible' : 'opacity-0 scale-95 invisible'}`} style={{ backgroundColor: '#ffffff', border: '1px solid #f0e6dc' }}>
+                          <div className={`absolute left-0 mt-1 w-64 rounded-xl shadow-xl overflow-y-auto max-h-[75vh] transition-all duration-200 origin-top ${activeDropdown === label ? 'opacity-100 scale-100 visible' : 'opacity-0 scale-95 invisible'}`} style={{ backgroundColor: '#ffffff', border: '1px solid #f0e6dc' }}>
                             {Object.entries(config.items).map(([category, categoryData], catIdx) => (
                               <div key={catIdx}>
                                 <div className="px-5 py-2.5 bg-orange-50">
@@ -227,6 +236,7 @@ const CarDetailLayout = ({ carData }) => {
           src={carData.heroImage} 
           alt={carData.name}
           className="w-full h-full object-cover"
+          style={{ objectPosition: carData.heroPosition || 'center' }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/30" />
         <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12">
@@ -247,6 +257,78 @@ const CarDetailLayout = ({ carData }) => {
               <h2 className="text-2xl font-bold mb-4" style={{ color: '#1e2a3e' }}>Description</h2>
               <p className="text-gray-700 leading-relaxed">{carData.description}</p>
             </div>
+
+            {/* Photo Gallery */}
+            {gallery.length > 0 && (
+              <div>
+                <div className="bg-white rounded-2xl p-6 border" style={{ borderColor: '#f0e6dc' }}>
+                  <h2 className="text-2xl font-bold mb-6" style={{ color: '#1e2a3e' }}>Photo Gallery</h2>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    {gallery.map((src, i) => (
+                      <button
+                        key={src}
+                        type="button"
+                        onClick={() => setLightbox(i)}
+                        className="group relative overflow-hidden rounded-xl aspect-[4/3] bg-gray-100"
+                        aria-label={`View ${carData.name} photo ${i + 1}`}
+                      >
+                        <img
+                          src={src}
+                          alt={`${carData.name} photo ${i + 1}`}
+                          loading="lazy"
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {lightbox !== null && (
+                  <div
+                    className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
+                    onClick={() => setLightbox(null)}
+                    role="dialog"
+                    aria-modal="true"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setLightbox(null)}
+                      className="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/15 text-white text-2xl leading-none hover:bg-white/30"
+                      aria-label="Close"
+                    >
+                      ✕
+                    </button>
+                    {gallery.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={(e) => { e.stopPropagation(); setLightbox((lightbox - 1 + gallery.length) % gallery.length); }}
+                          className="absolute left-3 md:left-6 w-11 h-11 rounded-full bg-white/15 text-white text-3xl leading-none hover:bg-white/30"
+                          aria-label="Previous photo"
+                        >
+                          ‹
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => { e.stopPropagation(); setLightbox((lightbox + 1) % gallery.length); }}
+                          className="absolute right-3 md:right-6 w-11 h-11 rounded-full bg-white/15 text-white text-3xl leading-none hover:bg-white/30"
+                          aria-label="Next photo"
+                        >
+                          ›
+                        </button>
+                      </>
+                    )}
+                    <img
+                      src={gallery[lightbox]}
+                      alt={`${carData.name} photo ${lightbox + 1}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="max-h-[88vh] max-w-full rounded-lg object-contain"
+                    />
+                    <span className="absolute bottom-4 text-sm text-white/80">{lightbox + 1} / {gallery.length}</span>
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Car Features */}
             <div className="bg-white rounded-2xl p-6 border" style={{ borderColor: '#f0e6dc' }}>

@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Footer from './Footer';
 import { FaFacebookF, FaInstagram, FaWhatsapp, FaArrowUp } from 'react-icons/fa';
+import { fleetNav } from '../data/fleet';
 
 const ContactPage = () => {
     
@@ -31,21 +32,7 @@ const ContactPage = () => {
   const navStructure = {
     "HOME": { type: "link", href: "/" },
     "ABOUT": { type: "link", href: "/about" },
-    "OUR FLEETS": {
-      type: "dropdown",
-      items: {
-      "SEDAN": {
-  items: [
-    { name: "Toyota Etios", link: "/car/toyota-etios" },
-    { name: "Honda Amaze", link: "/fleet/honda-amaze" },
-    { name: "Honda WRV", link: "/fleet/honda-wrv" }
-  ]
-},
-        "REGULAR SUV": { items: [ {"name": "Ford Endeavour", "link": "/car/ford-endeavour"}, {"name": "Toyota Innova Hycross", "link": "/fleet/toyota-innova-hycross"}, {"name": "Toyota Innova Crysta", "link": "/fleet/toyota-innova-crysta"}, {"name": "Toyota Innova", "link": "/fleet/toyota-innova"} ] },
-        "COACHES": { items: [ {"name": "Toyota Hiace", "link": "/car/toyota-hiace"}, {"name": "SML 12STD", "link": "/fleet/sml-12std"}, {"name": "Tempo Traveller 12STD", "link": "/fleet/tempo-traveller-12std"}, {"name": "Tempo Traveller 16STD", "link": "/fleet/tempo-traveller-16std"}, {"name": "SML 20STD", "link": "/fleet/sml-20std"}, {"name": "Coach 40STD", "link": "/fleet/coach-40std"} ] },
-        "LUXURY CARS": { items: [ {"name": "Mercedes Benz E Class", "link": "/car/mercedes-e-class"}, {"name": "Mercedes Benz S Class", "link": "/fleet/mercedes-benz-s-class"} ] }
-      }
-    },
+    "OUR FLEETS": { type: "dropdown", items: fleetNav },
     "CONTACT": {
       type: "dropdown",
       items: {
@@ -154,7 +141,7 @@ const ContactPage = () => {
                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                            </svg>
                          </button>
-                         <div className={`absolute left-0 mt-1 w-64 rounded-xl shadow-xl overflow-hidden transition-all duration-200 origin-top ${activeDropdown === label ? 'opacity-100 scale-100 visible' : 'opacity-0 scale-95 invisible'}`} style={{ backgroundColor: '#ffffff', border: '1px solid #f0e6dc' }}>
+                         <div className={`absolute left-0 mt-1 w-64 rounded-xl shadow-xl overflow-y-auto max-h-[75vh] transition-all duration-200 origin-top ${activeDropdown === label ? 'opacity-100 scale-100 visible' : 'opacity-0 scale-95 invisible'}`} style={{ backgroundColor: '#ffffff', border: '1px solid #f0e6dc' }}>
                            {Object.entries(config.items).map(([category, categoryData], catIdx) => (
                              <div key={catIdx}>
                                <div className="px-5 py-2.5 bg-orange-50">

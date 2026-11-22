@@ -1,10 +1,11 @@
 // Home.jsx
 import React, { useEffect, useRef, useState } from 'react';
 import { FaFacebookF, FaInstagram, FaWhatsapp, FaArrowUp } from 'react-icons/fa';
+import { fleetNav } from '../data/fleet';
 import Testimonials from './Testimonials';
 import AboutSection from './AboutSmall';
-import image1 from "../../Images/image.png";
-import image2 from "../../Images/image2.png";
+import image1 from "/fleet/bmw-7-series-2.jpg";
+import image2 from "/fleet/range-rover-sport-3.jpg";
 
 
 const Home = () => {
@@ -97,17 +98,7 @@ const Home = () => {
     `transition-all duration-700 delay-${delay} transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`;
 
   const slides = [
-    {
-      id: 1,
-      image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1920&h=1080&fit=crop",
-      mobileImage: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&h=1200&fit=crop",
-      title: "Luxury Fleet",
-      subtitle: "Premium Cars for Every Journey",
-      description: "Experience comfort and style with our premium collection of Mercedes, Toyota, and luxury vehicles.",
-      ctaText: "Book Now",
-      ctaLink: "#booking",
-      tag: "Premium Collection"
-    },
+    
     {
       id: 2,
       image: image1,
@@ -183,8 +174,8 @@ const Home = () => {
 
   const cars = [
     { id: 1, name: "Mercedes Benz E Class", image: image1, doors: 4, passengers: 3, luggage: 2, price: "From ₹15/km", type: "Luxury Sedan", features: ["Leather Seats", "AC", "WiFi", "Water Bottles"] },
-    { id: 2, name: "Mercedes Benz S Class", image: "https://images.unsplash.com/photo-1621135802920-133df287f89c?w=800&h=500&fit=crop", doors: 4, passengers: 3, luggage: 2, price: "From ₹20/km", type: "Luxury Sedan", features: ["Massage Seats", "AC", "WiFi", "Refreshments"] },
-    { id: 3, name: "Toyota Innova Crysta", image: image2, doors: 4, passengers: 7, luggage: 4, price: "From ₹12/km", type: "SUV/MUV", features: ["Spacious", "AC", "USB Charging", "Bottle Holders"] },
+    { id: 2, name: "Mercedes Benz S Class", image: "/fleet/mercedes-s-class-4.jpg", imagePosition: "50% 50%", doors: 4, passengers: 3, luggage: 2, price: "From ₹20/km", type: "Luxury Sedan", features: ["Massage Seats", "AC", "WiFi", "Refreshments"] },
+    { id: 3, name: "Toyota Innova Crysta", image: "/fleet/toyota-innova-crysta-1.jpg", imagePosition: "50% 62%", doors: 4, passengers: 7, luggage: 4, price: "From ₹12/km", type: "SUV/MUV", features: ["Spacious", "AC", "USB Charging", "Bottle Holders"] },
     { id: 4, name: "Tempo Traveller", image: "https://images.unsplash.com/photo-1581540222194-0def2dda95b8?w=800&h=500&fit=crop", doors: 2, passengers: 12, luggage: 8, price: "From ₹25/km", type: "Luxury Bus", features: ["Pushback Seats", "AC", "TV", "Reading Lights"] }
   ];
 
@@ -230,21 +221,7 @@ const Home = () => {
   const navStructure = {
     "HOME": { type: "link", href: "/" },
     "ABOUT": { type: "link", href: "/about" },
-    "OUR FLEETS": {
-      type: "dropdown",
-      items: {
-      "SEDAN": {
-  items: [
-    { name: "Toyota Etios", link: "/car/toyota-etios" },
-    { name: "Honda Amaze", link: "/fleet/honda-amaze" },
-    { name: "Honda WRV", link: "/fleet/honda-wrv" }
-  ]
-},
-        "REGULAR SUV": { items: [ {"name": "Ford Endeavour", "link": "/car/ford-endeavour"}, {"name": "Toyota Innova Hycross", "link": "/fleet/toyota-innova-hycross"}, {"name": "Toyota Innova Crysta", "link": "/fleet/toyota-innova-crysta"}, {"name": "Toyota Innova", "link": "/fleet/toyota-innova"} ] },
-        "COACHES": { items: [ {"name": "Toyota Hiace", "link": "/car/toyota-hiace"}, {"name": "SML 12STD", "link": "/fleet/sml-12std"}, {"name": "Tempo Traveller 12STD", "link": "/fleet/tempo-traveller-12std"}, {"name": "Tempo Traveller 16STD", "link": "/fleet/tempo-traveller-16std"}, {"name": "SML 20STD", "link": "/fleet/sml-20std"}, {"name": "Coach 40STD", "link": "/fleet/coach-40std"} ] },
-        "LUXURY CARS": { items: [ {"name": "Mercedes Benz E Class", "link": "/car/mercedes-e-class"}, {"name": "Mercedes Benz S Class", "link": "/fleet/mercedes-benz-s-class"} ] }
-      }
-    },
+    "OUR FLEETS": { type: "dropdown", items: fleetNav },
     "CONTACT": {
       type: "dropdown",
       items: {
@@ -347,7 +324,7 @@ const Home = () => {
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                         </svg>
                       </button>
-                      <div className={`absolute left-0 mt-1 w-64 rounded-xl shadow-xl overflow-hidden transition-all duration-200 origin-top ${activeDropdown === label ? 'opacity-100 scale-100 visible' : 'opacity-0 scale-95 invisible'}`} style={{ backgroundColor: '#ffffff', border: '1px solid #f0e6dc' }}>
+                      <div className={`absolute left-0 mt-1 w-64 rounded-xl shadow-xl overflow-y-auto max-h-[75vh] transition-all duration-200 origin-top ${activeDropdown === label ? 'opacity-100 scale-100 visible' : 'opacity-0 scale-95 invisible'}`} style={{ backgroundColor: '#ffffff', border: '1px solid #f0e6dc' }}>
                         {Object.entries(config.items).map(([category, categoryData], catIdx) => (
                           <div key={catIdx}>
                             <div className="px-5 py-2.5 bg-orange-50">
@@ -518,7 +495,7 @@ const Home = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {getCurrentCars().map((car) => (
                 <div key={car.id} className="group rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl" style={{ backgroundColor: '#f8f4f0', boxShadow: '0 10px 30px -12px rgba(0, 0, 0, 0.15)' }}>
-                  <div className="relative overflow-hidden h-56 md:h-64"><img src={car.image} alt={car.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" /><div className="absolute top-4 right-4 px-3 py-1 rounded-full text-white font-semibold text-sm" style={{ backgroundColor: '#e67e22' }}>{car.price}</div><div className="absolute bottom-4 left-4 px-3 py-1 rounded-full text-xs font-medium" style={{ backgroundColor: '#1e2a3e', color: '#e67e22' }}>{car.type}</div></div>
+                  <div className="relative overflow-hidden h-56 md:h-64"><img src={car.image} alt={car.name} style={{ objectPosition: car.imagePosition || 'center' }} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" /><div className="absolute top-4 right-4 px-3 py-1 rounded-full text-white font-semibold text-sm" style={{ backgroundColor: '#e67e22' }}>{car.price}</div><div className="absolute bottom-4 left-4 px-3 py-1 rounded-full text-xs font-medium" style={{ backgroundColor: '#1e2a3e', color: '#e67e22' }}>{car.type}</div></div>
                   <div className="p-6">
                     <h3 className="text-xl md:text-2xl font-bold mb-3" style={{ color: '#1e2a3e' }}>{car.name}</h3>
                     <div className="flex items-center gap-6 mb-4 pb-3 border-b" style={{ borderColor: '#e5ddd0' }}>
