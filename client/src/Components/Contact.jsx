@@ -118,12 +118,12 @@ const ContactPage = () => {
              <div className="flex justify-between items-center">
                <a href="/" className="flex items-center group">
                  <div className="w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:shadow-lg" style={{ backgroundColor: '#e67e22' }}>
-                           <span className="font-bold text-xl tracking-tight" style={{ color: '#ffffff' }}>A</span>
+                           <span className="font-bold text-xl tracking-tight" style={{ color: '#ffffff' }}>M</span>
          
                  </div>
                  <div className="ml-3">
-                   <span className="font-bold text-xl tracking-tight" style={{ color: '#1e2a3e' }}>Amritsar</span>
-                   <span className="block text-xs -mt-0.5 font-medium" style={{ color: '#e67e22' }}>Sight Seeing</span>
+                   <span className="font-bold text-xl tracking-tight" style={{ color: '#1e2a3e' }}>Musafir</span>
+                   <span className="block text-xs -mt-0.5 font-medium" style={{ color: '#e67e22' }}>Cab</span>
                  </div>
                </a>
    
@@ -334,7 +334,7 @@ const ContactPage = () => {
                     <span className="text-xl font-bold" style={{ color: '#004d40' }}>HDFC</span>
                     <span className="text-sm px-2 py-0.5 rounded" style={{ backgroundColor: '#004d40', color: '#fff' }}>BANK</span>
                   </div>
-                  <p className="text-gray-800 font-semibold">Amritsar Sight Seeing</p>
+                  <p className="text-gray-800 font-semibold">Musafir Cab</p>
                   <p className="text-gray-600 text-sm mt-2">Account No.: <span className="font-mono">50200008838217</span></p>
                   <p className="text-gray-600 text-sm">NEFT IFSC Code: <span className="font-mono font-semibold" style={{ color: '#e67e22' }}>HDFC0001359</span></p>
                 </div>
@@ -345,7 +345,7 @@ const ContactPage = () => {
                     <span className="text-xl font-bold" style={{ color: '#b31b1b' }}>ICICI</span>
                     <span className="text-sm px-2 py-0.5 rounded" style={{ backgroundColor: '#b31b1b', color: '#fff' }}>Bank</span>
                   </div>
-                  <p className="text-gray-800 font-semibold">Amritsar Sight Seeing</p>
+                  <p className="text-gray-800 font-semibold">Musafir Cab</p>
                   <p className="text-gray-600 text-sm mt-2">Account No.: <span className="font-mono">006605500476</span></p>
                   <p className="text-gray-600 text-sm">NEFT IFSC Code: <span className="font-mono font-semibold" style={{ color: '#e67e22' }}>ICIC0000066</span></p>
                 </div>

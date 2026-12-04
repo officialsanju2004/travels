@@ -143,7 +143,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="pt-8 mt-4 border-t text-center" style={{ borderColor: '#2d3e4e' }}>
           <p className="text-gray-500 text-sm">
-            © {new Date().getFullYear()} Amritsar Sight Seeing. All rights reserved.
+            © {new Date().getFullYear()} Musafir Cab. All rights reserved.
           </p>
         </div>
       </div>

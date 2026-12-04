@@ -301,12 +301,12 @@ const Home = () => {
             <a href="/" className="flex items-center group">
               <div className="w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:shadow-lg" style={{ backgroundColor: '#e67e22' }}>
                 
-                         <span className="font-bold text-xl tracking-tight" style={{ color: '#ffffff' }}>A</span>
+                         <span className="font-bold text-xl tracking-tight" style={{ color: '#ffffff' }}>M</span>
                       
               </div>
               <div className="ml-3">
-                <span className="font-bold text-xl tracking-tight" style={{ color: '#1e2a3e' }}>Amritsar</span>
-                <span className="block text-xs -mt-0.5 font-medium" style={{ color: '#e67e22' }}>Sight Seeing</span>
+                <span className="font-bold text-xl tracking-tight" style={{ color: '#1e2a3e' }}>Musafir</span>
+                <span className="block text-xs -mt-0.5 font-medium" style={{ color: '#e67e22' }}>Cab</span>
               </div>
             </a>
 
@@ -525,12 +525,12 @@ const Home = () => {
             <h2 className="text-3xl md:text-5xl font-bold" style={{ color: '#1e2a3e' }}>TAXI SERVICE IN AMRITSAR</h2>
             <div className="w-20 h-1 mx-auto mt-4 rounded-full" style={{ backgroundColor: '#e67e22' }} />
           </div>
-          <div className="text-center mb-10"><h3 className="text-2xl md:text-3xl font-semibold" style={{ color: '#1e2a3e' }}>Amritsar Sight Seeing</h3></div>
+          <div className="text-center mb-10"><h3 className="text-2xl md:text-3xl font-semibold" style={{ color: '#1e2a3e' }}>Musafir Cab</h3></div>
           <div className="rounded-2xl overflow-hidden transition-all duration-700" style={{ boxShadow: '0 20px 35px -10px rgba(0, 0, 0, 0.15)', backgroundColor: '#f8f4f0' }}>
             <div className="relative aspect-video bg-gray-900">
               {!isVideoPlaying ? (
                 <div className="relative w-full h-full cursor-pointer group" onClick={handlePlayVideo}>
-                  <img src={THUMBNAIL_URL} alt="Amritsar Sight Seeing" className="w-full h-full object-cover" />
+                  <img src={THUMBNAIL_URL} alt="Musafir Cab" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-all duration-300" />
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="w-20 h-20 rounded-full flex items-center justify-center transition-all duration-300 transform group-hover:scale-110 group-hover:shadow-2xl" style={{ backgroundColor: '#e67e22' }}>
@@ -542,7 +542,7 @@ const Home = () => {
                     <span>Watch on YouTube</span>
                   </div>
                 </div>
-              ) : (<iframe className="absolute top-0 left-0 w-full h-full" src={VIDEO_URL} title="Amritsar Sight Seeing" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />)}
+              ) : (<iframe className="absolute top-0 left-0 w-full h-full" src={VIDEO_URL} title="Musafir Cab" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />)}
             </div>
             <div className="p-6 md:p-8">
               <div className="flex flex-wrap items-center justify-between gap-4">
@@ -573,7 +573,7 @@ const Home = () => {
             <div className={fadeInClass('200')}><h3 className="text-xl font-bold mb-5 pb-2 inline-block border-b-2" style={{ color: '#e67e22', borderBottomColor: '#e67e22' }}>Top Destinations</h3><div className="grid grid-cols-1 gap-1 max-h-80 overflow-y-auto pr-2" style={{ scrollbarWidth: 'thin' }}>{topDestinations.map((destination, index) => (<a key={index} href="#" className="text-gray-400 hover:text-orange-500 text-sm py-1 transition-colors duration-200 flex items-center gap-1"><span className="text-orange-500">›</span> {destination}</a>))}</div></div>
             <div className={fadeInClass('300')}><h3 className="text-xl font-bold mb-5 pb-2 inline-block border-b-2" style={{ color: '#e67e22', borderBottomColor: '#e67e22' }}>Taxi Service In Amritsar</h3><div className="grid grid-cols-1 gap-1">{taxiServices.map((service, index) => (<a key={index} href="#" className="text-gray-400 hover:text-orange-500 text-sm py-1 transition-colors duration-200 flex items-center gap-1"><span className="text-orange-500">›</span> {service}</a>))}</div></div>
           </div>
-          <div className="pt-8 mt-4 border-t text-center" style={{ borderColor: '#2d3e4e' }}><p className="text-gray-500 text-sm">© {new Date().getFullYear()} Amritsar Sight Seeing. All rights reserved.</p></div>
+          <div className="pt-8 mt-4 border-t text-center" style={{ borderColor: '#2d3e4e' }}><p className="text-gray-500 text-sm">© {new Date().getFullYear()} Musafir Cab. All rights reserved.</p></div>
         </div>
       </footer>
 

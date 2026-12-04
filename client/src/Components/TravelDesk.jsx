@@ -171,12 +171,12 @@ const TravelDesk = () => {
              <div className="flex justify-between items-center">
                <a href="/" className="flex items-center group">
                  <div className="w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:shadow-lg" style={{ backgroundColor: '#e67e22' }}>
-                          <span className="font-bold text-xl tracking-tight" style={{ color: '#ffffff' }}>A</span>
+                          <span className="font-bold text-xl tracking-tight" style={{ color: '#ffffff' }}>M</span>
          
                  </div>
                  <div className="ml-3">
-                   <span className="font-bold text-xl tracking-tight" style={{ color: '#1e2a3e' }}>Amritsar</span>
-                   <span className="block text-xs -mt-0.5 font-medium" style={{ color: '#e67e22' }}>Sight Seeing</span>
+                   <span className="font-bold text-xl tracking-tight" style={{ color: '#1e2a3e' }}>Musafir</span>
+                   <span className="block text-xs -mt-0.5 font-medium" style={{ color: '#e67e22' }}>Cab</span>
                  </div>
                </a>
    
