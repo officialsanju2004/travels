@@ -1,6 +1,6 @@
 // AboutSection.jsx (without React Router)
 import React, { useEffect, useRef, useState } from 'react';
-
+import sport from "/fleet/range-rover-sport-3.jpg";
 const AboutSection = () => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
@@ -47,7 +47,7 @@ const AboutSection = () => {
             style={{ boxShadow: '0 20px 35px -10px rgba(0, 0, 0, 0.15)' }}
           >
             <img 
-              src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&h=600&fit=crop" 
+              src={sport}
               alt="Amritsar Sight Seeing "
               className="w-full h-full object-cover"
             />
