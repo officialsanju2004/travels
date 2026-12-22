@@ -76,7 +76,7 @@ const CarDetailLayout = ({ carData }) => {
     }
   };
 
-  const whyRTT = [
+  const whyMusafir = [
     { icon: <FaChartLine />, text: "Business Transparency" },
     { icon: <FaClock />, text: "We operate 24X7" },
     { icon: <FaCar />, text: "All type of luxury cars, tempo travellers, buses are available on rental basis" },
@@ -405,11 +405,11 @@ const CarDetailLayout = ({ carData }) => {
               </div>
             </div>
 
-            {/* Why RTT Standout */}
+            {/* Why Musafir Cab Stands Out */}
             <div className="bg-orange-50 rounded-2xl p-6">
-              <h2 className="text-2xl font-bold mb-6" style={{ color: '#1e2a3e' }}>Why RTT Standout?</h2>
+              <h2 className="text-2xl font-bold mb-6" style={{ color: '#1e2a3e' }}>Why Musafir Cab Stands Out?</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {whyRTT.map((item, idx) => (
+                {whyMusafir.map((item, idx) => (
                   <div key={idx} className="flex items-start gap-3">
                     <div className="text-orange-500 mt-1">{item.icon}</div>
                     <p className="text-gray-700 text-sm">{item.text}</p>

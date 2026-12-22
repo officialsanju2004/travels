@@ -169,7 +169,6 @@ const AboutPage = () => {
   const patrons = [
     { id: 1, name: "Hotel Ranjeet's", type: "Hotel Partner", logo: "🏨" },
     { id: 2, name: "Golden Temple Trust", type: "Pilgrimage Partner", logo: "🛕" },
-    { id: 3, name: "Amritsar Travels", type: "Travel Partner", logo: "🧳" },
     { id: 4, name: "Punjab Tourism", type: "Government Partner", logo: "🏛️" },
     { id: 5, name: "Hotel Sapphire", type: "Hotel Partner", logo: "🏨" },
     { id: 6, name: "Corporate Events Inc.", type: "Corporate Partner", logo: "🏢" }
