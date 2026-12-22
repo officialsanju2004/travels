@@ -6,7 +6,9 @@ const ToyotaEtios = () => {
   const carData = {
     name: "Toyota Etios",
     type: "Sedan",
-    heroImage: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1200&h=600&fit=crop",
+    heroImage: "/fleet/toyota-etios-1.jpg",
+    heroPosition: "50% 60%",
+    gallery: ["/fleet/toyota-etios-1.jpg"],
     description: "The Toyota Etios is a 4 seater Sedan car type. The Toyota Etios has 1 Engine and 1 transmission option : Manual. It is available with the Manual transmission and air-conditioned.",
     features: {
       type: "Sedan",

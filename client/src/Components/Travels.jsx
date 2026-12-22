@@ -175,8 +175,8 @@ const Home = () => {
   const cars = [
     { id: 1, name: "Mercedes Benz E Class", image: image1, doors: 4, passengers: 3, luggage: 2, price: "From ₹15/km", type: "Luxury Sedan", features: ["Leather Seats", "AC", "WiFi", "Water Bottles"] },
     { id: 2, name: "Mercedes Benz S Class", image: "/fleet/mercedes-s-class-4.jpg", imagePosition: "50% 50%", doors: 4, passengers: 3, luggage: 2, price: "From ₹20/km", type: "Luxury Sedan", features: ["Massage Seats", "AC", "WiFi", "Refreshments"] },
-    { id: 3, name: "Toyota Innova Crysta", image: "/fleet/toyota-innova-crysta-1.jpg", imagePosition: "50% 62%", doors: 4, passengers: 7, luggage: 4, price: "From ₹12/km", type: "SUV/MUV", features: ["Spacious", "AC", "USB Charging", "Bottle Holders"] },
-    { id: 4, name: "Tempo Traveller", image: "https://images.unsplash.com/photo-1581540222194-0def2dda95b8?w=800&h=500&fit=crop", doors: 2, passengers: 12, luggage: 8, price: "From ₹25/km", type: "Luxury Bus", features: ["Pushback Seats", "AC", "TV", "Reading Lights"] }
+    { id: 3, name: "Toyota Innova Crysta", image: "/fleet/toyota-innova-crysta-4.jpg", imagePosition: "50% 60%", doors: 4, passengers: 7, luggage: 4, price: "From ₹12/km", type: "SUV/MUV", features: ["Spacious", "AC", "USB Charging", "Bottle Holders"] },
+    { id: 4, name: "Tempo Traveller", image: "/fleet/tempo-traveller-1.jpg", doors: 2, passengers: 12, luggage: 8, price: "From ₹25/km", type: "Luxury Bus", features: ["Pushback Seats", "AC", "TV", "Reading Lights"] }
   ];
 
   const [currentIndex, setCurrentIndex] = useState(0);

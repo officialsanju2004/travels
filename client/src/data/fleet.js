@@ -131,6 +131,7 @@ export const fleetCars = [
     name: "Toyota Innova Crysta",
     type: "Regular SUV",
     gallery: [
+      "/fleet/toyota-innova-crysta-4.jpg",
       "/fleet/toyota-innova-crysta-1.jpg",
       "/fleet/toyota-innova-crysta-2.jpg",
       "/fleet/toyota-innova-crysta-3.jpg",
@@ -145,7 +146,7 @@ export const fleetCars = [
     slug: "toyota-fortuner",
     name: "Toyota Fortuner",
     type: "Regular SUV",
-    gallery: ["/fleet/toyota-fortuner-1.jpg", "/fleet/toyota-fortuner-2.jpg"],
+    gallery: ["/fleet/toyota-fortuner-3.jpg", "/fleet/toyota-fortuner-1.jpg", "/fleet/toyota-fortuner-2.jpg"],
     heroPosition: "50% 45%",
     description:
       "The Toyota Fortuner is a bold, powerful 7 seater SUV with a high seating position, a premium cabin and strong, comfortable highway performance. A great pick for family trips, weddings and long outstation journeys.",
@@ -169,8 +170,8 @@ export const fleetCars = [
     slug: "honda-amaze",
     name: "Honda Amaze",
     type: "Sedan",
-    heroImage: PLACEHOLDER.sedan,
-    gallery: [],
+    gallery: ["/fleet/honda-amaze-1.jpg"],
+    heroPosition: "50% 60%",
     description:
       "The Honda Amaze is a comfortable 4 seater compact sedan, ideal for city tours, airport transfers and short outstation trips. It offers a roomy cabin, good boot space and an air-conditioned ride at an economical price.",
     features: f("Sedan", "4", "4", "Manual", "2"),
@@ -191,8 +192,8 @@ export const fleetCars = [
     slug: "toyota-innova-hycross",
     name: "Toyota Innova Hycross",
     type: "Regular SUV",
-    heroImage: PLACEHOLDER.suv,
-    gallery: [],
+    gallery: ["/fleet/toyota-innova-hycross-1.jpg"],
+    heroPosition: "50% 60%",
     description:
       "The Toyota Innova Hycross is the latest generation of the Innova: a modern, fuel-efficient 7 seater with plush seating, rear AC vents and generous legroom. Perfect for family holidays and comfortable long-distance travel.",
     features: f("SUV / MUV", "7", "4", "Automatic", "4"),
@@ -202,8 +203,8 @@ export const fleetCars = [
     slug: "toyota-innova",
     name: "Toyota Innova",
     type: "Regular SUV",
-    heroImage: PLACEHOLDER.suv,
-    gallery: [],
+    gallery: ["/fleet/toyota-innova-1.jpg"],
+    heroPosition: "50% 60%",
     description:
       "The Toyota Innova is a tried-and-trusted 7 seater MUV known for its comfort, space and reliability. Ideal for family trips, pilgrimage tours and group travel at a pocket-friendly price.",
     features: f("SUV / MUV", "7", "4", "Manual", "3"),
@@ -224,8 +225,8 @@ export const fleetCars = [
     slug: "tempo-traveller-12std",
     name: "Tempo Traveller 12STD",
     type: "Coaches",
-    heroImage: PLACEHOLDER.coach,
-    gallery: [],
+    gallery: ["/fleet/tempo-traveller-1.jpg"],
+    heroPosition: "50% 60%",
     description:
       "The Tempo Traveller 12 seater is the go-to vehicle for group trips, family reunions and corporate outings, with push-back seats, AC and plenty of luggage space.",
     features: f("Tempo Traveller", "12", "2", "Manual", "8"),
@@ -235,8 +236,8 @@ export const fleetCars = [
     slug: "tempo-traveller-16std",
     name: "Tempo Traveller 16STD",
     type: "Coaches",
-    heroImage: PLACEHOLDER.coach,
-    gallery: [],
+    gallery: ["/fleet/tempo-traveller-1.jpg"],
+    heroPosition: "50% 60%",
     description:
       "The Tempo Traveller 16 seater is built for bigger groups, with comfortable push-back seats, AC and extra luggage room. Great for wedding parties, tours and pilgrimages.",
     features: f("Tempo Traveller", "16", "2", "Manual", "10"),
