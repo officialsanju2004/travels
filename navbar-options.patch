@@ -1,0 +1,27 @@
+diff --git a/client/src/data/fleet.js b/client/src/data/fleet.js
+index ac9ce24..9d09a6c 100644
+--- a/client/src/data/fleet.js
++++ b/client/src/data/fleet.js
+@@ -275,10 +275,11 @@ export const fleetBySlug = Object.fromEntries(
+ // ─── "OUR FLEETS" dropdown (used by every page's navbar) ───
+ const L = (name, slug) => ({ name, link: `/fleet/${slug}` });
+ const C = (name, path) => ({ name, link: path }); // older hand-made pages
++const N = (name) => ({ name }); // sirf menu option, page abhi nahi hai
+ 
+ export const fleetNav = {
+   "SEDAN": {
+-    items: [C("Toyota Etios", "/car/toyota-etios"), L("Honda Amaze", "honda-amaze"), L("Honda WRV", "honda-wrv")],
++    items: [C("Toyota Etios", "/car/toyota-etios"), L("Honda Amaze", "honda-amaze"), L("Honda WRV", "honda-wrv"), N("Hyundai Aura"), N("Maruti Suzuki Swift Dzire"), N("Maruti Suzuki Swift Dzire VXI")],
+   },
+   "REGULAR SUV": {
+     items: [
+@@ -287,6 +288,9 @@ export const fleetNav = {
+       L("Toyota Innova Crysta", "toyota-innova-crysta"),
+       L("Toyota Innova", "toyota-innova"),
+       L("Toyota Fortuner", "toyota-fortuner"),
++      N("Kia Carens"),
++      N("Kia Carens Clavis"),
++      N("Maruti Suzuki Ertiga"),
+     ],
+   },
+   "COACHES": {
