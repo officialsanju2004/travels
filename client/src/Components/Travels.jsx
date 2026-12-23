@@ -100,40 +100,9 @@ const Home = () => {
     `transition-all duration-700 delay-${delay} transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`;
 
   const slides = [
-    
-    {
-      id: 2,
-      image: image3,
-      mobileImage: image3,
-      title: "",
-      subtitle: "Group Travel Made Easy",
-      description: "Spacious and comfortable tempo travellers perfect for family trips and group tours.",
-      ctaText: "Explore Fleet",
-      ctaLink: "#fleet",
-      tag: "Group Travel"
-    },
-    {
-      id: 3,
-      image: image5,
-      mobileImage: image5,
-      title: "24/7 Taxi Service",
-      subtitle: "Your Trusted Travel Partner",
-      description: "Round-the-clock taxi services in Amritsar and across Punjab. Reliable, punctual, and professional.",
-      ctaText: "Call Now",
-      ctaLink: "tel:+919592257332",
-      tag: "Always Available"
-    },
-    {
-      id: 4,
-      image: image4,
-      mobileImage: image4,
-      title: "Temple & Tour Packages",
-      subtitle: "Explore Holy Destinations",
-      description: "Special packages for Golden Temple, Vaishno Devi, and all major pilgrimage sites.",
-      ctaText: "View Packages",
-      ctaLink: "#packages",
-      tag: "Pilgrimage Tours"
-    }
+    { id: 2, image: image3, alt: "Musafir Cab - Journey with Soul" },
+    { id: 3, image: image5, alt: "Musafir Cab 24/7 Taxi Service" },
+    { id: 4, image: image4, alt: "Musafir Cab 24/7 Taxi Service" },
   ];
 
   useEffect(() => {
@@ -217,7 +186,6 @@ const Home = () => {
     return cars.slice(start, start + itemsPerPage);
   };
 
-  const current = slides[currentSlide];
 
   // CORRECTED NAVIGATION STRUCTURE
   const navStructure = {
@@ -412,50 +380,27 @@ const Home = () => {
         </div>
       </nav>
 
-      {/* Hero Section with lazy loading */}
-      <section className="relative min-h-screen flex items-center overflow-hidden">
-        {/* Background Image with optimized loading */}
-        <div className="absolute inset-0 w-full h-full">
+      {/* Hero slider: poori image dikhti hai, upar kuch nahi aata */}
+      <section style={{ backgroundColor: '#1e2a3e' }}>
+        <div className="relative w-full aspect-[16/9] md:max-h-[calc(100vh-11rem)] overflow-hidden">
           {slides.map((slide, idx) => (
-            <div key={slide.id} className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ${idx === currentSlide ? 'opacity-100 z-0' : 'opacity-0 z-0'}`}>
-              <picture>
-                <source media="(max-width: 768px)" srcSet={slide.mobileImage} />
-                <img src={slide.image} alt={slide.title} className="w-full h-full object-cover" loading={idx === 0 ? "eager" : "lazy"} />
-              </picture>
-              <div className="absolute inset-0 bg-black/50" />
+            <div key={slide.id} className={`absolute inset-0 transition-opacity duration-1000 ${idx === currentSlide ? 'opacity-100' : 'opacity-0'}`}>
+              {/* side ki khali jagah bharne ke liye blur copy */}
+              <img src={slide.image} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-60" />
+              <img src={slide.image} alt={slide.alt} className="relative w-full h-full object-contain" loading={idx === 0 ? "eager" : "lazy"} />
             </div>
           ))}
         </div>
 
-        <button onClick={prevSlide} className="hidden md:flex absolute left-4 md:left-8 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-xl" style={{ backgroundColor: '#1e2a3e', color: '#e67e22' }}>
-          <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
-        </button>
-        <button onClick={nextSlide} className="hidden md:flex absolute right-4 md:right-8 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-xl" style={{ backgroundColor: '#1e2a3e', color: '#e67e22' }}>
-          <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-        </button>
-
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 md:px-8 py-20 md:py-32">
-          <div className="max-w-3xl">
-            <div className="inline-block mb-4 md:mb-6 px-3 py-1 md:px-4 md:py-1.5 rounded-full text-xs md:text-sm font-medium" style={{ backgroundColor: '#e67e22', color: '#ffffff' }}>{current.tag}</div>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-3 md:mb-4" style={{ color: '#ffffff' }}>{current.title}</h1>
-            <p className="text-xl sm:text-2xl md:text-3xl mb-4 md:mb-6" style={{ color: '#f0e6dc' }}>{current.subtitle}</p>
-            <p className="text-base md:text-lg text-gray-200 mb-6 md:mb-8 max-w-2xl">{current.description}</p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a href={current.ctaLink} className="inline-flex items-center justify-center px-6 md:px-8 py-3 md:py-3.5 rounded-xl font-semibold transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5" style={{ backgroundColor: '#e67e22', color: '#ffffff' }}>
-                {current.ctaText}
-                <svg className="w-4 h-4 md:w-5 md:h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-              </a>
-              <a href="#fleet" className="inline-flex items-center justify-center px-6 md:px-8 py-3 md:py-3.5 rounded-xl font-semibold transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 border-2" style={{ borderColor: '#e67e22', color: '#e67e22', backgroundColor: 'transparent' }}
-                onMouseEnter={(e) => { e.target.style.backgroundColor = '#e67e22'; e.target.style.color = '#ffffff'; }}
-                onMouseLeave={(e) => { e.target.style.backgroundColor = 'transparent'; e.target.style.color = '#e67e22'; }}>
-                View All Cars
-              </a>
-            </div>
-          </div>
+        <div className="flex items-center justify-center gap-3 py-3">
+          <button onClick={prevSlide} aria-label="Previous slide" className="w-9 h-9 rounded-full text-xl" style={{ color: '#e67e22' }}>&#8249;</button>
+          {slides.map((_, idx) => (<button key={idx} onClick={() => goToSlide(idx)} aria-label={`Slide ${idx + 1}`} className="h-2 rounded-full transition-all duration-300" style={{ width: currentSlide === idx ? '32px' : '8px', backgroundColor: currentSlide === idx ? '#e67e22' : 'rgba(255,255,255,0.5)' }} />))}
+          <button onClick={nextSlide} aria-label="Next slide" className="w-9 h-9 rounded-full text-xl" style={{ color: '#e67e22' }}>&#8250;</button>
         </div>
 
-        <div className="absolute bottom-6 md:bottom-10 left-0 right-0 z-20 flex justify-center gap-2 md:gap-3">
-          {slides.map((_, idx) => (<button key={idx} onClick={() => goToSlide(idx)} className="h-2 md:h-2.5 rounded-full transition-all duration-300" style={{ width: currentSlide === idx ? '32px' : '8px', backgroundColor: currentSlide === idx ? '#e67e22' : 'rgba(255,255,255,0.5)' }} />))}
+        <div className="flex justify-center gap-3 px-4 pb-4">
+          <a href="tel:+919592257332" className="px-6 py-2.5 rounded-xl font-semibold text-white" style={{ backgroundColor: '#e67e22' }}>Call Now</a>
+          <a href="#fleet" className="px-6 py-2.5 rounded-xl font-semibold border-2" style={{ borderColor: '#e67e22', color: '#e67e22' }}>View All Cars</a>
         </div>
       </section>
 
