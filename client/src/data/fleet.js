@@ -283,14 +283,14 @@ export const fleetNav = {
   },
   "REGULAR SUV": {
     items: [
-      C("Ford Endeavour", "/car/ford-endeavour"),
+      N("Maruti Suzuki Ertiga"),
       L("Toyota Innova Hycross", "toyota-innova-hycross"),
       L("Toyota Innova Crysta", "toyota-innova-crysta"),
       L("Toyota Innova", "toyota-innova"),
       L("Toyota Fortuner", "toyota-fortuner"),
       N("Kia Carens"),
       N("Kia Carens Clavis"),
-      N("Maruti Suzuki Ertiga"),
+      
     ],
   },
   "COACHES": {

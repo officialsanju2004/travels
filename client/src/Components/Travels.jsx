@@ -6,7 +6,9 @@ import Testimonials from './Testimonials';
 import AboutSection from './AboutSmall';
 import image1 from "/fleet/bmw-7-series-2.jpg";
 import image2 from "/fleet/range-rover-sport-3.jpg";
-
+import image3 from "../../Images/image3.png"
+import image4 from "../../Images/image4.jpeg"
+import image5 from "../../Images/image5.jpeg"
 
 const Home = () => {
   const sectionRef = useRef(null);
@@ -73,7 +75,7 @@ const Home = () => {
   // Car rentals data
   const carRentals = [
     "Mercedes Benz E Class", "Mercedes Benz S Class", "Toyota Etios", "Honda Amaze",
-    "Honda Wrx", "Ford Endeavour", "Toyota Innova Hycross", "Toyota Innova Crysta",
+    "Honda Wrx", "Toyota Innova Hycross", "Toyota Innova Crysta",
     "Toyota Innova", "Toyota HiAcc", "SML 12STD", "Tempo Traveller 12STD",
     "Tempo Traveller 16STD", "SML 20STD", "Coach 40STD"
   ];
@@ -101,9 +103,9 @@ const Home = () => {
     
     {
       id: 2,
-      image: image1,
-      mobileImage: image1,
-      title: "Tempo Traveller",
+      image: image3,
+      mobileImage: image3,
+      title: "",
       subtitle: "Group Travel Made Easy",
       description: "Spacious and comfortable tempo travellers perfect for family trips and group tours.",
       ctaText: "Explore Fleet",
@@ -112,8 +114,8 @@ const Home = () => {
     },
     {
       id: 3,
-      image: image2,
-      mobileImage: image2,
+      image: image5,
+      mobileImage: image5,
       title: "24/7 Taxi Service",
       subtitle: "Your Trusted Travel Partner",
       description: "Round-the-clock taxi services in Amritsar and across Punjab. Reliable, punctual, and professional.",
@@ -123,8 +125,8 @@ const Home = () => {
     },
     {
       id: 4,
-      image: "https://images.unsplash.com/photo-1621135802920-133df287f89c?w=1920&h=1080&fit=crop",
-      mobileImage: "https://images.unsplash.com/photo-1621135802920-133df287f89c?w=800&h=1200&fit=crop",
+      image: image4,
+      mobileImage: image4,
       title: "Temple & Tour Packages",
       subtitle: "Explore Holy Destinations",
       description: "Special packages for Golden Temple, Vaishno Devi, and all major pilgrimage sites.",

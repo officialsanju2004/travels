@@ -100,7 +100,7 @@ const TravelDesk = () => {
   // Car Rentals Data
   const carRentals = [
     "Mercedes Benz E Class", "Mercedes Benz S Class", "Toyota Etios", "Honda Amaze",
-    "Honda Wrx", "Ford Endeavour", "Toyota Innova Hycross", "Toyota Innova Crysta",
+    "Honda Wrx", "Toyota Innova Hycross", "Toyota Innova Crysta",
     "Toyota Innova", "Toyota HiAce", "SML 12STD", "Tempo Traveller 12STD",
     "Tempo Traveller 16STD", "SML 20STD", "Coach 40STD"
   ];
