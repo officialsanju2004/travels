@@ -37,8 +37,17 @@ const CarDetailLayout = ({ carData }) => {
       alert("Please confirm you're not a robot");
       return;
     }
-    console.log('Enquiry submitted:', formData);
-    alert('Enquiry submitted successfully! We will contact you soon.');
+    // form ki details WhatsApp ke text box mein bhar kar kholo
+    const text = [
+      `Hi, I have an enquiry${carData.name ? ` for ${carData.name}` : ""}`,
+      formData.name && `Name: ${formData.name}`,
+      formData.from && `From: ${formData.from}`,
+      formData.to && `To: ${formData.to}`,
+      formData.mobile && `Mobile: ${formData.mobile}`,
+      formData.email && `Email: ${formData.email}`,
+      formData.message && `Message: ${formData.message}`,
+    ].filter(Boolean).join("\n");
+    window.location.href = `https://wa.me/917973191502?text=${encodeURIComponent(text)}`;
   };
   // Photo gallery lightbox
   const gallery = carData.gallery || [];
@@ -168,7 +177,7 @@ const CarDetailLayout = ({ carData }) => {
                 </div>
     
                 <div className="hidden lg:block">
-                  <a href="/contactus" className="px-6 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-2" style={{ backgroundColor: '#e67e22', color: '#ffffff' }}>
+                  <a href="https://wa.me/917973191502" target="_blank" rel="noopener noreferrer" className="px-6 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-2" style={{ backgroundColor: '#e67e22', color: '#ffffff' }}>
                     <span>🚕</span> Book Now
                   </a>
                 </div>
@@ -216,7 +225,7 @@ const CarDetailLayout = ({ carData }) => {
                   ))}
                   
                   <div className="pt-4 mt-4 border-t" style={{ borderColor: '#f0e6dc' }}>
-                    <a href="/contactus" className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl font-semibold transition-all duration-300" style={{ backgroundColor: '#e67e22', color: '#ffffff' }} onClick={() => setIsMenuOpen(false)}>
+                    <a href="https://wa.me/917973191502" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl font-semibold transition-all duration-300" style={{ backgroundColor: '#e67e22', color: '#ffffff' }} onClick={() => setIsMenuOpen(false)}>
                       <span>🚕</span> Book Now
                     </a>
                   </div>

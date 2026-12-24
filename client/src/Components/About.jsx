@@ -317,7 +317,7 @@ const AboutPage = () => {
                </div>
    
                <div className="hidden lg:block">
-                 <a href="/contactus" className="px-6 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-2" style={{ backgroundColor: '#e67e22', color: '#ffffff' }}>
+                 <a href="https://wa.me/917973191502" target="_blank" rel="noopener noreferrer" className="px-6 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-2" style={{ backgroundColor: '#e67e22', color: '#ffffff' }}>
                    <span>🚕</span> Book Now
                  </a>
                </div>
@@ -365,7 +365,7 @@ const AboutPage = () => {
                  ))}
                  
                  <div className="pt-4 mt-4 border-t" style={{ borderColor: '#f0e6dc' }}>
-                   <a href="/contactus" className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl font-semibold transition-all duration-300" style={{ backgroundColor: '#e67e22', color: '#ffffff' }} onClick={() => setIsMenuOpen(false)}>
+                   <a href="https://wa.me/917973191502" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl font-semibold transition-all duration-300" style={{ backgroundColor: '#e67e22', color: '#ffffff' }} onClick={() => setIsMenuOpen(false)}>
                      <span>🚕</span> Book Now
                    </a>
                  </div>
@@ -611,24 +611,24 @@ const AboutPage = () => {
           <h3 className="text-2xl md:text-3xl font-bold mb-4" style={{ color: '#ffffff' }}>Experience the Best Taxi Service in Amritsar</h3>
           <p className="text-gray-300 mb-6">Book your ride today and enjoy a comfortable, safe, and reliable journey</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="#"
+            <a href="https://wa.me/917973191502" target="_blank" rel="noopener noreferrer"
+             
               className="inline-flex items-center justify-center px-8 py-3 rounded-xl font-semibold transition-all duration-300 hover:shadow-xl"
               style={{ backgroundColor: '#e67e22', color: '#ffffff' }}
             >
               Book Now
             </a>
-            <a
-              href="#"
+            <a href="https://wa.me/917973191502" target="_blank" rel="noopener noreferrer"
+             
               className="inline-flex items-center justify-center px-8 py-3 rounded-xl font-semibold transition-all duration-300 border-2"
               style={{ borderColor: '#e67e22', color: '#e67e22', backgroundColor: 'transparent' }}
               onMouseEnter={(e) => {
-                e.target.style.backgroundColor = '#e67e22';
-                e.target.style.color = '#ffffff';
+                e.currentTarget.style.backgroundColor = '#e67e22';
+                e.currentTarget.style.color = '#ffffff';
               }}
               onMouseLeave={(e) => {
-                e.target.style.backgroundColor = 'transparent';
-                e.target.style.color = '#e67e22';
+                e.currentTarget.style.backgroundColor = 'transparent';
+                e.currentTarget.style.color = '#e67e22';
               }}
             >
               Contact Us

@@ -321,3 +321,24 @@ export const fleetNav = {
     ],
   },
 };
+
+// footer ke car names ke liye: jiska page nahi, woh "#" par rehta hai
+const carPages = {
+  "Mercedes Benz E Class": "/car/mercedes-e-class",
+  "Mercedes Benz S Class": "/fleet/mercedes-benz-s-class",
+  "Toyota Etios": "/car/toyota-etios",
+  "Honda Amaze": "/fleet/honda-amaze",
+  "Honda Wrx": "/fleet/honda-wrv",
+  "Honda WRV": "/fleet/honda-wrv",
+  "Toyota Innova Hycross": "/fleet/toyota-innova-hycross",
+  "Toyota Innova Crysta": "/fleet/toyota-innova-crysta",
+  "Toyota Innova": "/fleet/toyota-innova",
+  "Toyota HiAcc": "/car/toyota-hiace",
+  "Toyota HiAce": "/car/toyota-hiace",
+  "SML 12STD": "/fleet/sml-12std",
+  "Tempo Traveller 12STD": "/fleet/tempo-traveller-12std",
+  "Tempo Traveller 16STD": "/fleet/tempo-traveller-16std",
+  "SML 20STD": "/fleet/sml-20std",
+  "Coach 40STD": "/fleet/coach-40std"
+};
+export const carLink = (name) => carPages[name] || "#";

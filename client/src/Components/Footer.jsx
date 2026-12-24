@@ -1,4 +1,5 @@
 // Footer.jsx
+import { carLink } from "../data/fleet";
 import React, { useEffect, useRef, useState } from 'react';
 
 const Footer = () => {
@@ -102,7 +103,7 @@ const Footer = () => {
             </h3>
             <div className="grid grid-cols-1 gap-1">
               {carRentals.map((car, index) => (
-                <a key={index} href="#" className="text-gray-400 hover:text-orange-500 text-sm py-1 transition-colors duration-200 flex items-center gap-1">
+                <a key={index} href={carLink(car)} className="text-gray-400 hover:text-orange-500 text-sm py-1 transition-colors duration-200 flex items-center gap-1">
                   <span className="text-orange-500">›</span> {car}
                 </a>
               ))}

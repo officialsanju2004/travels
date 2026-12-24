@@ -1,4 +1,5 @@
 // Home.jsx
+import { carLink } from "../data/fleet";
 import React, { useEffect, useRef, useState } from 'react';
 import { FaFacebookF, FaInstagram, FaWhatsapp, FaArrowUp } from 'react-icons/fa';
 import { fleetNav } from '../data/fleet';
@@ -318,7 +319,7 @@ const Home = () => {
             </div>
 
             <div className="hidden lg:block">
-              <a href="/contactususus" className="px-6 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-2" style={{ backgroundColor: '#e67e22', color: '#ffffff' }}>
+              <a href="https://wa.me/917973191502" target="_blank" rel="noopener noreferrer" className="px-6 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-2" style={{ backgroundColor: '#e67e22', color: '#ffffff' }}>
                 <span>🚕</span> Book Now
               </a>
             </div>
@@ -366,7 +367,7 @@ const Home = () => {
               ))}
               
               <div className="pt-4 mt-4 border-t" style={{ borderColor: '#f0e6dc' }}>
-                <a href="/contactususus" className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl font-semibold transition-all duration-300" style={{ backgroundColor: '#e67e22', color: '#ffffff' }} onClick={() => setIsMenuOpen(false)}>
+                <a href="https://wa.me/917973191502" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl font-semibold transition-all duration-300" style={{ backgroundColor: '#e67e22', color: '#ffffff' }} onClick={() => setIsMenuOpen(false)}>
                   <span>🚕</span> Book Now
                 </a>
               </div>
@@ -516,7 +517,7 @@ const Home = () => {
                 <div><p className="text-gray-400 text-sm flex items-start gap-2"><svg className="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{ color: '#e67e22' }}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg><span className="text-gray-300 text-sm">2 Maple Street Back side IVY Hospital Airport Road Amritsar Punjab 143001</span></p></div>
               </div>
             </div>
-            <div className={fadeInClass('100')}><h3 className="text-xl font-bold mb-5 pb-2 inline-block border-b-2" style={{ color: '#e67e22', borderBottomColor: '#e67e22' }}>Car Rentals</h3><div className="grid grid-cols-1 gap-1">{carRentals.map((car, index) => (<a key={index} href="#" className="text-gray-400 hover:text-orange-500 text-sm py-1 transition-colors duration-200 flex items-center gap-1"><span className="text-orange-500">›</span> {car}</a>))}</div></div>
+            <div className={fadeInClass('100')}><h3 className="text-xl font-bold mb-5 pb-2 inline-block border-b-2" style={{ color: '#e67e22', borderBottomColor: '#e67e22' }}>Car Rentals</h3><div className="grid grid-cols-1 gap-1">{carRentals.map((car, index) => (<a key={index} href={carLink(car)} className="text-gray-400 hover:text-orange-500 text-sm py-1 transition-colors duration-200 flex items-center gap-1"><span className="text-orange-500">›</span> {car}</a>))}</div></div>
             <div className={fadeInClass('200')}><h3 className="text-xl font-bold mb-5 pb-2 inline-block border-b-2" style={{ color: '#e67e22', borderBottomColor: '#e67e22' }}>Top Destinations</h3><div className="grid grid-cols-1 gap-1 max-h-80 overflow-y-auto pr-2" style={{ scrollbarWidth: 'thin' }}>{topDestinations.map((destination, index) => (<a key={index} href="#" className="text-gray-400 hover:text-orange-500 text-sm py-1 transition-colors duration-200 flex items-center gap-1"><span className="text-orange-500">›</span> {destination}</a>))}</div></div>
             <div className={fadeInClass('300')}><h3 className="text-xl font-bold mb-5 pb-2 inline-block border-b-2" style={{ color: '#e67e22', borderBottomColor: '#e67e22' }}>Taxi Service In Amritsar</h3><div className="grid grid-cols-1 gap-1">{taxiServices.map((service, index) => (<a key={index} href="#" className="text-gray-400 hover:text-orange-500 text-sm py-1 transition-colors duration-200 flex items-center gap-1"><span className="text-orange-500">›</span> {service}</a>))}</div></div>
           </div>

@@ -1,4 +1,5 @@
 // TravelDesk.jsx
+import { carLink } from "../data/fleet";
 import React, { useEffect, useRef, useState } from 'react';
 import Footer from './Footer';
 import { FaFacebookF, FaInstagram, FaWhatsapp, FaArrowUp } from 'react-icons/fa';
@@ -218,7 +219,7 @@ const TravelDesk = () => {
                </div>
    
                <div className="hidden lg:block">
-                 <a href="/contactus" className="px-6 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-2" style={{ backgroundColor: '#e67e22', color: '#ffffff' }}>
+                 <a href="https://wa.me/917973191502" target="_blank" rel="noopener noreferrer" className="px-6 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-2" style={{ backgroundColor: '#e67e22', color: '#ffffff' }}>
                    <span>🚕</span> Book Now
                  </a>
                </div>
@@ -266,7 +267,7 @@ const TravelDesk = () => {
                  ))}
                  
                  <div className="pt-4 mt-4 border-t" style={{ borderColor: '#f0e6dc' }}>
-                   <a href="/contactus" className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl font-semibold transition-all duration-300" style={{ backgroundColor: '#e67e22', color: '#ffffff' }} onClick={() => setIsMenuOpen(false)}>
+                   <a href="https://wa.me/917973191502" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl font-semibold transition-all duration-300" style={{ backgroundColor: '#e67e22', color: '#ffffff' }} onClick={() => setIsMenuOpen(false)}>
                      <span>🚕</span> Book Now
                    </a>
                  </div>
@@ -354,9 +355,9 @@ const TravelDesk = () => {
                       </svg>
                       {hotel.phone}
                     </a>
-                    <button className="px-4 py-2 rounded-lg font-semibold transition-all hover:shadow-md" style={{ backgroundColor: '#f8f4f0', color: '#1e2a3e' }}>
+                    <a href="https://wa.me/917973191502" target="_blank" rel="noopener noreferrer" className="inline-block text-center px-4 py-2 rounded-lg font-semibold transition-all hover:shadow-md" style={{ backgroundColor: '#f8f4f0', color: '#1e2a3e' }}>
                       Book Now →
-                    </button>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -384,9 +385,9 @@ const TravelDesk = () => {
                 <div className="text-4xl mb-3">{service.icon}</div>
                 <h3 className="text-lg font-bold mb-1" style={{ color: '#1e2a3e' }}>{service.title}</h3>
                 <p className="text-sm text-gray-500">{service.time}</p>
-                <button className="mt-4 text-sm font-semibold hover:underline" style={{ color: '#e67e22' }}>
+                <a href="https://wa.me/917973191502" target="_blank" rel="noopener noreferrer" className="inline-block text-center mt-4 text-sm font-semibold hover:underline" style={{ color: '#e67e22' }}>
                   Enquire Now →
-                </button>
+                </a>
               </div>
             ))}
           </div>
@@ -466,7 +467,7 @@ const TravelDesk = () => {
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-96 overflow-y-auto pr-3" style={{ scrollbarWidth: 'thin' }}>
                 {carRentals.map((car, index) => (
-                  <a key={index} href="#" className="text-gray-700 hover:text-orange-500 text-sm py-2 transition-colors duration-200 flex items-center gap-2 border-b" style={{ borderColor: '#e5ddd0' }}>
+                  <a key={index} href={carLink(car)} className="text-gray-700 hover:text-orange-500 text-sm py-2 transition-colors duration-200 flex items-center gap-2 border-b" style={{ borderColor: '#e5ddd0' }}>
                     <span className="text-orange-500">🚗</span> {car}
                   </a>
                 ))}
