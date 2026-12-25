@@ -146,7 +146,7 @@ export const fleetCars = [
     slug: "toyota-fortuner",
     name: "Toyota Fortuner",
     type: "Regular SUV",
-    gallery: ["/fleet/toyota-fortuner-3.jpg", "/fleet/toyota-fortuner-1.jpg", "/fleet/toyota-fortuner-2.jpg"],
+    gallery: ["/fleet/toyota-fortuner-3.jpg"],
     heroPosition: "50% 45%",
     description:
       "The Toyota Fortuner is a bold, powerful 7 seater SUV with a high seating position, a premium cabin and strong, comfortable highway performance. A great pick for family trips, weddings and long outstation journeys.",
